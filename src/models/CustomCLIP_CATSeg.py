@@ -154,20 +154,19 @@ class CustomCLIP(nn.Module):
         # pixel level
         self.image_size = cfg.INPUT.SIZE
         self.patch_size = cfg.MODEL.PATCH_SIZE
-        num_patches = (self.image_size[0] // self.patch_size) * (self.image_size[1] // self.patch_size)
-
+        self.num_patches = (self.image_size[0] // self.patch_size) * (self.image_size[1] // self.patch_size)
+        self.grid_size = (self.image_size[0] // self.patch_size, self.image_size[1] // self.patch_size)
         prompt_length = cfg.MODEL.VP_LENGTH
         self.gaussian_blur = GaussianBlur()
 
         self.seg_decoder = CATSegDecoder(
-            image_height = self.clip_model.visual.image_height, 
-            image_width = self.clip_model.visual.image_width, 
+            image_height = self.image_size[0], 
+            image_width = self.image_size[1], 
             text_guidance_dim = self.text_features.shape[-1],
             appearance_guidance_dim = self.text_features.shape[-1],
             prompt_channel = self.text_features.shape[1],
-            num_heads = self.clip_model.transformer.heads,
-            num_layers = self.clip_model.transformer.layers,
-            feature_resolution = (self.image_size[0] // self.patch_size, self.image_size[1] // self.patch_size)
+            feature_resolution = (self.image_size[0] // self.patch_size, self.image_size[1] // self.patch_size),
+            window_size = self.grid_size[0] // 4,
         )
 
         self.proj_dim = self.clip_model.visual.width
@@ -243,14 +242,14 @@ class CustomCLIP(nn.Module):
             # seg decoder
             patch_features = res['seg_group'] # shape = [B, patch_num, output_dim] = [32, 196, 512]
             # CLIP ViT features for guidance
-            res3 = rearrange(patch_features, "B (H W) C -> B C H W", H=14) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
-            res4 = rearrange(self.layers[0][1:, :, :], "(H W) B C -> B C H W", H=14)
-            res5 = rearrange(self.layers[1][1:, :, :], "(H W) B C -> B C H W", H=14)
+            res3 = rearrange(patch_features, "B (H W) C -> B C H W", H = self.grid_size[0]) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
+            res4 = rearrange(self.layers[0][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0])
+            res5 = rearrange(self.layers[1][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0])
             res4 = self.upsample1(res4) # shape = [B, 256, 28, 28]
             res5 = self.upsample2(res5) # shape = [B, 128, 56, 56]
             appearance_guidance = [res3, res4, res5]
 
-            patch_features = rearrange(patch_features, "B (H W) C->B C H W", H=14, W=14) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
+            patch_features = rearrange(patch_features, "B (H W) C->B C H W", H=self.grid_size[0], W=self.grid_size[1]) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
             
             score_map = self.seg_decoder(patch_features, expand_text_features, appearance_guidance) 
             # shape = [B, class_num, image_H, image_W] = [32, 2, 224, 224]

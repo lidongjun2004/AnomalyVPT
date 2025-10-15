@@ -714,6 +714,7 @@ class VisionPromptTransformer(nn.Module):
 
         else:
             x = self.conv1(x)  # shape = [B, width, grid_height, grid_width] = [32, 768, 14, 14]
+            print(f"{x.shape}\n")
             _, _, grid_height, grid_width = x.shape # 14, 14
             self.res["shape"] = x.shape # shape = [B, width, grid_height, grid_width] = [32, 768, 14, 14]
             x = x.reshape(x.shape[0], x.shape[1], -1) # shape = [B, width, grid ** 2] = [32, 768, 196]

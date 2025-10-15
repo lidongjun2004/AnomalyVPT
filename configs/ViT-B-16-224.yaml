@@ -9,13 +9,13 @@ DATALOADER:
 
 DATASET:
   ROOT: "/hy-tmp/ldj/dataset/"
-  NUM_SHOTS: 256
+  NUM_SHOTS: 1024
   MIX: False
 
 OPTIM:
   NAME: "adamw"
   LR: 0.002
-  MAX_EPOCH: 30
+  MAX_EPOCH: 80
   LR_SCHEDULER: "cosine"
   WARMUP_EPOCH: 1
   WARMUP_TYPE: "constant"

@@ -8,8 +8,8 @@ DATALOADER:
   NUM_WORKERS: 8
 
 DATASET:
-  ROOT: "/data/users/ldj/dataset/"
-  NUM_SHOTS: 256
+  ROOT: "/hy-tmp/ldj/dataset/"
+  NUM_SHOTS: 1024
   MIX: False
 
 OPTIM:

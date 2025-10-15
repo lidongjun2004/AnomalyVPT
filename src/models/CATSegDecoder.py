@@ -750,7 +750,7 @@ class CATSegDecoder(nn.Module):
         hidden_dims: tuple = None,
         pooling_sizes: tuple = None,
         feature_resolution: tuple = None,
-        window_sizes: tuple = None,
+        window_size: int = None,
         attention_type: str = None,
     ):
         super().__init__()
@@ -759,9 +759,8 @@ class CATSegDecoder(nn.Module):
         transformer = Aggregator(
             text_guidance_dim=text_guidance_dim,
             appearance_guidance_dim=appearance_guidance_dim,
-            num_layers=num_layers,
-            nheads=num_heads,             
             feature_resolution=feature_resolution,
+            window_size=window_size,
             prompt_channel=prompt_channel,
             )
         self.transformer = transformer
