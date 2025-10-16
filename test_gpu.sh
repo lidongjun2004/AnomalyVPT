@@ -7,13 +7,13 @@ trainset="mvtec"
 testset="visa"
 
 # 配置名称
-config_name="ViT-B-16-224"
+config_name="ViT-L-14-336"
 
 # 输出目录
-output_dir="./output/test_${testset}_${config_name}/"
+output_dir="./output/test_${testset}_${config_name}_CATSeg_30/"
 
 # 模型文件路径模板
-model_template="./output/train_vpt_${trainset}_${config_name}/model-%s.pth.tar"
+model_template="./output/train_vpt_${trainset}_${config_name}_CATSeg_30/model-%s.pth.tar"
 
 model_names=()
 

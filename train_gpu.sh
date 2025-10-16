@@ -3,10 +3,10 @@
 dataset="mvtec"
 
 # 定义配置名称
-config_name="ViT-B-16-224"  
+config_name="ViT-L-14-336"  
 
 # 定义输出目录
-output_dir="./output/train_vpt_${dataset}_${config_name}/"
+output_dir="./output/train_vpt_${dataset}_${config_name}_CATSeg_80/"
 
 # 执行训练命令
 python main.py \
