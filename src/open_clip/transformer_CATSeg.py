@@ -667,7 +667,7 @@ class VisionPromptTransformer(nn.Module):
                     self.res["seg_feat"][i], labels, temperature=0.5
                 )
 
-    def inject_text(text_features: torch.Tensor):
+    def inject_text(self, text_features: torch.Tensor):
         self.text_features = text_features  # [B, 2, embed_size]
 
     def _get_updated_positional_embedding(self, x, new_side, side):

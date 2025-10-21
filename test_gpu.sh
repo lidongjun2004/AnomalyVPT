@@ -10,10 +10,10 @@ testset="visa"
 config_name="ViT-L-14-336"
 
 # 输出目录
-output_dir="./output/test_${testset}_${config_name}_CATSeg_30/"
+output_dir="./output/test/test_${testset}_${config_name}_30/"
 
 # 模型文件路径模板
-model_template="./output/train_vpt_${trainset}_${config_name}_CATSeg_30/model-%s.pth.tar"
+model_template="./output/train/train_vpt_${trainset}_${config_name}_CATSeg_30/model-%s.pth.tar"
 
 model_names=()
 

@@ -731,17 +731,10 @@ class CATSegDecoder(nn.Module):
         *,
         image_height: int = 224,
         image_width: int = 224,
-        train_class_json: str = None,
-        test_class_json: str = None,
-        clip_pretrained: str = None,
-        prompt_ensemble_type: str = None,
         text_guidance_dim: int = None,
         text_guidance_proj_dim: int = None,
         appearance_guidance_dim: int = None,
         appearance_guidance_proj_dim: int = None,
-        prompt_depth: int = None,
-        prompt_length: int = None,
-        prompt_channel: int = None,
         decoder_dims: list = None,
         decoder_guidance_dims: list = None,
         decoder_guidance_proj_dims: list = None,
@@ -752,16 +745,27 @@ class CATSegDecoder(nn.Module):
         feature_resolution: tuple = None,
         window_size: int = None,
         attention_type: str = None,
+        prompt_channel: int = None,
     ):
         super().__init__()
         
 
         transformer = Aggregator(
-            text_guidance_dim=text_guidance_dim,
-            appearance_guidance_dim=appearance_guidance_dim,
-            feature_resolution=feature_resolution,
-            window_size=window_size,
-            prompt_channel=prompt_channel,
+            text_guidance_dim = text_guidance_dim,
+            text_guidance_proj_dim = text_guidance_proj_dim,
+            appearance_guidance_dim = appearance_guidance_dim,
+            appearance_guidance_proj_dim = appearance_guidance_proj_dim,
+            decoder_dims = decoder_dims,
+            decoder_guidance_dims = decoder_guidance_dims,
+            decoder_guidance_proj_dims = decoder_guidance_proj_dims,
+            num_layers = num_layers,
+            nheads = num_heads,
+            hidden_dim = hidden_dims,
+            pooling_size = pooling_sizes,
+            feature_resolution = feature_resolution,
+            window_size = window_size,
+            attention_type = attention_type,
+            prompt_channel = prompt_channel
             )
         self.transformer = transformer
         self.image_height = image_height

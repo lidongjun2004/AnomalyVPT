@@ -162,11 +162,21 @@ class CustomCLIP(nn.Module):
         self.seg_decoder = CATSegDecoder(
             image_height = self.image_size[0], 
             image_width = self.image_size[1], 
-            text_guidance_dim = self.text_features.shape[-1],
-            appearance_guidance_dim = self.text_features.shape[-1],
+            text_guidance_dim = cfg.MODEL.SEG_HEAD.TEXT_GUIDANCE_DIM,
+            text_guidance_proj_dim = cfg.MODEL.SEG_HEAD.TEXT_GUIDANCE_PROJ_DIM,
+            appearance_guidance_dim = cfg.MODEL.SEG_HEAD.APPEARANCE_GUIDANCE_DIM,
+            appearance_guidance_proj_dim = cfg.MODEL.SEG_HEAD.APPEARANCE_GUIDANCE_PROJ_DIM,
+            decoder_dims = cfg.MODEL.SEG_HEAD.DECODER_DIMS,
+            decoder_guidance_dims = cfg.MODEL.SEG_HEAD.DECODER_GUIDANCE_DIMS,
+            decoder_guidance_proj_dims = cfg.MODEL.SEG_HEAD.DECODER_GUIDANCE_PROJ_DIMS,
+            num_layers = cfg.MODEL.SEG_HEAD.NUM_LAYERS,
+            num_heads = cfg.MODEL.SEG_HEAD.NUM_HEADS,
+            hidden_dims = cfg.MODEL.SEG_HEAD.HIDDEN_DIMS,
+            pooling_sizes = cfg.MODEL.SEG_HEAD.POOLING_SIZES,
+            feature_resolution = cfg.MODEL.SEG_HEAD.FEATURE_RESOLUTION,
+            window_size = cfg.MODEL.SEG_HEAD.WINDOW_SIZES,
+            attention_type = cfg.MODEL.SEG_HEAD.ATTENTION_TYPE,
             prompt_channel = self.text_features.shape[1],
-            feature_resolution = (self.image_size[0] // self.patch_size, self.image_size[1] // self.patch_size),
-            window_size = self.grid_size[0] // 4,
         )
 
         self.proj_dim = self.clip_model.visual.width
@@ -250,7 +260,6 @@ class CustomCLIP(nn.Module):
             appearance_guidance = [res3, res4, res5]
 
             patch_features = rearrange(patch_features, "B (H W) C->B C H W", H=self.grid_size[0], W=self.grid_size[1]) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
-            
             score_map = self.seg_decoder(patch_features, expand_text_features, appearance_guidance) 
             # shape = [B, class_num, image_H, image_W] = [32, 2, 224, 224]
             
