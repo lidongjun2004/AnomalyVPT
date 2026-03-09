@@ -42,7 +42,7 @@ def test(cfg, device):
         if up:
             score_map = res['out_map'].softmax(-1)[..., 1]
             evaluator.add_map_and_mask(score_map, mask, mask_paths, impaths, reality_names)
-
+            
         del image, mask
 
     evaluator.evaluate()

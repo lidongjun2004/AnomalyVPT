@@ -1,0 +1,26 @@
+2025-11-26 14:32:56.980 | INFO     | src.datasets.Dataset:read_split:290 - Reading split from /hy-tmp/ldj/dataset/VisA/split.json
+2025-11-26 14:32:57.086 | INFO     | src.datasets.Dataset:__init__:124 - Loading preprocessed few-shot data from /hy-tmp/ldj/dataset/VisA/split_fewshot/shot_256-seed_-1.pkl
+2025-11-26 14:32:57.091 | INFO     | src.helper:build_model:21 - Loading model ViT-L-14-336
+2025-11-26 14:32:57.091 | INFO     | src.helper:build_model:24 - Building CustomCLIP
+2025-11-26 14:32:57.091 | INFO     | src.helper:build_model:30 - Now load openai model
+2025-11-26 14:32:59.962 | INFO     | src.open_clip.model_revise:_build_vision_tower:157 - CLIPPromptCfg(vision_prompt_length=[16], vision_prompt_layer_idx=[20], text_prompt_length=None, text_prompt_layer_idx=None, group_layer_idx=[10, 14, 18, 22], group_length=[16, 8, 4, 2], feature_layer=[7, 11, 15, 23], pseudo_layer=None, mid_loss='True')
+2025-11-26 14:33:13.090 | SUCCESS  | src.helper:load_checkpoint:94 - loaded checkpoint from ./output/train/train_vpt_mvtec_ViT-L-14-336_CATSeg_openai_ep80_bs32_dim128_input336_2/model-ep33.pth.tar
+2025-11-26 14:33:13.115 | INFO     | src.helper:load_checkpoint:100 - loaded pretrained encoder from epoch 32 with msg: <All keys matched successfully>
+2025-11-26 14:33:13.115 | INFO     | src.helper:load_checkpoint:106 - loaded optimizers from epoch 32
+2025-11-26 14:33:13.115 | INFO     | src.helper:load_checkpoint:107 - read-path: ./output/train/train_vpt_mvtec_ViT-L-14-336_CATSeg_openai_ep80_bs32_dim128_input336_2/model-ep33.pth.tar
+2025-11-26 14:34:32.349 | INFO     | src.utils.metrics:evaluate:207 - 
+objects       i_auroc    i_aupr    p_auroc
+----------  ---------  --------  ---------
+candle        90.17     92.5465    93.9771
+capsules      89.65     94.7842    89.7186
+cashew        92.44     96.5754    88.4075
+chewinggum    98.58     99.3941    99.2072
+fryum         88.18     95.0376    89.0866
+macaroni1     84.23     86.147     97.1037
+macaroni2     64.35     61.9777    97.7353
+pcb1          47.09     58.5975    86.9263
+pcb2          80.12     81.5145    87.7513
+pcb3          64.2376   64.2685    84.8116
+pcb4          93.4753   93.0703    89.5551
+pipe_fryum    97.46     98.787     92.1773
+mean          82.4986   85.225     91.3715

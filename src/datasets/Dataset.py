@@ -83,7 +83,7 @@ class BaseDataset:
 
     def __init__(self,
                  name='mvtec',
-                 root='/data/users/ldj/dataset/',
+                 root='/hy-tmp/ldj/dataset/',
                  seed=42,
                  mix=True,
                  num_shots=256):

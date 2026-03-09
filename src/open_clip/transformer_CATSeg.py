@@ -647,7 +647,7 @@ class VisionPromptTransformer(nn.Module):
 
         # x.shape = [grid ** 2 + 1 + prompt_length, batch_size, width]
         self.res["x"] = x.permute(1, 0, 2)  # LND -> NLD
-        self.res["x_seg"] = x_seg.permute(1, 0, 2)  # LND -> NLD
+        self.res["x_seg"] = x_seg
         self.res["feat"] = patch_features
 
     def forward_head(self, train):
@@ -762,7 +762,7 @@ class VisionPromptTransformer(nn.Module):
             pooled, tokens = self._global_pool(x)
         else:
             pooled, tokens = self._global_pool(x) 
-            # pooled shape = [B, 1, width] = [32, 1, 768]
+            # pooled shape = [B, width]
             # tokens shape = [B, grid_num + prompt_length, width] = [32, 212, 768]
             pooled = self.ln_post(pooled)
 
@@ -772,26 +772,28 @@ class VisionPromptTransformer(nn.Module):
             feat_list = self.res.get("feat")
             for i in feat_list:
                 _pooled, _tokens = self._global_pool(i)
-                output_layers.append(self.ln_post(_pooled)) # shape = [4, B, 1, width] = [4, 32, 1, 768]
-                output_token_layers.append(self.ln_post(_tokens)) # shape = [4, B, grid_num, width] = [4, 32, 196, 768]
+                output_layers.append(self.ln_post(_pooled)) # shape = [4, B, width]
+                output_token_layers.append(self.ln_post(_tokens)) # shape = [4, B, grid_num, width]
             output_seg_layers = output_token_layers
 
         if self.proj is not None:
             seg_group = seg_group @ self.proj # shape = [B, grid_num, output_dim] = [32, 196, 512]
-            pooled = pooled @ self.proj # shape = [B, 1, output_dim] = [32, 1, 512]
+            pooled = pooled @ self.proj # shape = [B, output_dim]
             if 'tokens' in self.res and self.res["tokens"] is not None:
                 tokens = self.res["tokens"] # shape = [B, grid_num, width] = [32, 196, 768]
+                proj_tokens = tokens @ self.proj
                 # tokens = tokens @ self.proj
             for i in range(output_layers.__len__()):
-                output_layers[i] = output_layers[i] @ self.proj # shape = [batch_size, 1, output_dim] = [32, 1, 512]
-                output_seg_layers[i] = output_seg_layers[i] @ self.proj # shape = [batch_size, grid_num, output_dim] = [32, 196, 512]
+                output_layers[i] = output_layers[i] @ self.proj # shape = [batch_size, output_dim]
+                output_seg_layers[i] = output_seg_layers[i] @ self.proj # shape = [batch_size, grid_num, output_dim]
         self.res["tokens_list"] = tokens_list if tokens_list is not None else None
-        self.res["pooled"] = pooled # shape = [B, 1, output_dim] = [32, 1, 512]
-        self.res["seg_group"] = seg_group # shape = [B, grid_num, output_dim] = [32, 196, 512]
-        self.res["tokens"] = tokens if tokens is not None else None # shape = [B, grid_num, width] = [32, 196, 768]
-        self.res["output_layers"] = output_layers # shape = list of [B, 1, output_dim] = [4, 32, 1, 512]
-        self.res["output_token_layers"] = output_token_layers # list of [B, grid_num, width] = [4, 32, 196, 768]
-        self.res["seg_feat"] = output_seg_layers # list of [B, grid_num, output_dim] = [4, 32, 196, 512]
+        self.res["pooled"] = pooled # shape = [B, output_dim]
+        self.res["seg_group"] = seg_group # shape = [B, grid_num, output_dim]
+        self.res["tokens"] = tokens if tokens is not None else None # shape = [B, grid_num, width]
+        self.res["proj_tokens"] = proj_tokens if proj_tokens is not None else None # shape = [B, grid_num, output_dim]
+        self.res["output_layers"] = output_layers # shape = list of [B, output_dim]
+        self.res["output_token_layers"] = output_token_layers # list of [B, grid_num, width]
+        self.res["seg_feat"] = output_seg_layers # list of [B, grid_num, output_dim]
         self.res["fpn_feat"] = []
 
         for fpn_feature in self.res["inner_fpn_feat"]:

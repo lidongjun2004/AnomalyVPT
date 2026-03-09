@@ -229,16 +229,15 @@ class CustomCLIP(nn.Module):
     def forward(self, image, is_train=False, up=True, impaths=None):
         output = dict()
         text_features = self.text_features / \
-            self.text_features.norm(dim=-1, keepdim=True) # shape = [class_num, prompt_num, output_dim] = [2, 4, 512]
+            self.text_features.norm(dim=-1, keepdim=True) # shape = [class_num, prompt_num, output_dim]
         self.layers = []
         res = self.clip_model.encode_image(image.type(self.dtype),
                                            mask=[],
                                            proj=True,
                                            train=is_train)
-        origin_image_features = res['pooled'] # shape = [B, 1, output_dim] = [32, 1, 512]
-        output['cls_token'] = res['pooled'] # shape = [B, 1, output_dim] = [32, 1, 512]
-
-        origin_layers_image_feature = res['output_layers'] # shape = [4, B, 1, output_dim] = [4, 32, 1, 512]
+        origin_image_features = res['pooled'] # shape = [B, output_dim]
+        output['cls_token'] = res['pooled'] # shape = [B, output_dim]
+        origin_layers_image_feature = res['output_layers'] # list of [B, output_dim]
         image_features = origin_image_features / \
             origin_image_features.norm(dim=-1, keepdim=True) # shape = [B, output_dim] = [32, 512]
         logit_scale = self.logit_scale.exp()
@@ -247,19 +246,19 @@ class CustomCLIP(nn.Module):
         raw_score = torch.einsum('bod,cqd->bcq', image_features.unsqueeze(1), text_features) # shape = [B, class_num, prompt_num] = [32, 2, 4]
         logits = logit_scale * raw_score # shape = [B, class_num, prompt_num] = [32, 2, 4]
         output['logits'] = logits.max(dim=-1)[0] # shape = [B, class_num] = [32, 2]
-        expand_text_features = text_features.unsqueeze(0).repeat(image_features.shape[0], 1, 1, 1) # shape = [B, class_num, prompt_num, output_dim] = [32, 2, 4, 512]
+        expand_text_features = text_features.unsqueeze(0).repeat(image_features.shape[0], 1, 1, 1) # shape = [B, class_num, prompt_num, output_dim]
         if up:
             # seg decoder
-            patch_features = res['seg_group'] # shape = [B, patch_num, output_dim] = [32, 196, 512]
+            patch_features = res['proj_tokens'] # shape = [B, patch_num, output_dim]
             # CLIP ViT features for guidance
-            res3 = rearrange(patch_features, "B (H W) C -> B C H W", H = self.grid_size[0]) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
-            res4 = rearrange(self.layers[0][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0])
-            res5 = rearrange(self.layers[1][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0])
-            res4 = self.upsample1(res4) # shape = [B, 256, 28, 28]
-            res5 = self.upsample2(res5) # shape = [B, 128, 56, 56]
+            res3 = rearrange(patch_features, "B (H W) C -> B C H W", H = self.grid_size[0]) # shape = [B, output_dim, grid_size, grid_size]
+            res4 = rearrange(self.layers[0][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0]) # shape = [B, width, grid_size, grid_size]
+            res5 = rearrange(self.layers[1][1:, :, :], "(H W) B C -> B C H W", H = self.grid_size[0]) # shape = [B, width, grid_size, grid_size]
+            res4 = self.upsample1(res4) # shape = [B, 256, grid_size * 2, grid_size * 2]
+            res5 = self.upsample2(res5) # shape = [B, 128, grid_size * 4, grid_size * 4]
             appearance_guidance = [res3, res4, res5]
 
-            patch_features = rearrange(patch_features, "B (H W) C->B C H W", H=self.grid_size[0], W=self.grid_size[1]) # shape = [B, output_dim, patch_H, patch_W] = [32, 512, 14, 14]
+            patch_features = rearrange(patch_features, "B (H W) C->B C H W", H=self.grid_size[0], W=self.grid_size[1]) # shape = [B, output_dim, grid_size, grid_size]
             score_map = self.seg_decoder(patch_features, expand_text_features, appearance_guidance) 
             # shape = [B, class_num, image_H, image_W] = [32, 2, 224, 224]
             
@@ -276,7 +275,7 @@ class CustomCLIP(nn.Module):
 
             
 
-            patch_features = res['tokens'] # shape = [B, patch_num, width] = [32, 196, 768]
+            patch_features = res['tokens'] # shape = [B, patch_num, width]
 
             seg_res = None
             
