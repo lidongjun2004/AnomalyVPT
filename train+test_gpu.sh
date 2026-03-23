@@ -23,13 +23,13 @@ input_size=336  # 输入图像尺寸
 number=4
 
 # 训练输出目录
-train_dir="./output/train/train_vpt_${trainset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/"
+train_dir="./output/train-mvtec/train_vpt_${trainset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/"
 
 # 测试输出目录
-test_dir="./output/test/test_${testset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/"
+test_dir="./output/test-visa/test_${testset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/"
 
 # 模型文件路径模板
-model_template="./output/train/train_vpt_${trainset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/model-%s.pth.tar"
+model_template="./output/train-mvtec/train_vpt_${trainset}_${config_name}_${decoder}_${pretrained}_ep${epochs}_bs${batch_size}_dim${hidden_dim}_input${input_size}_${number}/model-%s.pth.tar"
 
 model_names=()
 

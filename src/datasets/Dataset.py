@@ -8,6 +8,8 @@ import loguru
 
 from src.utils.tools import mkdir_if_missing, read_json, write_json, check_isfile
 
+DATASET_PATH = '/hy-tmp/'
+
 DATASET_SETTING = {
     'mvtec': {
         'clsnames': ['bottle', 'cable', 'capsule', 'carpet', 'hazelnut', 'leather', 'grid', 'pill',
@@ -83,7 +85,7 @@ class BaseDataset:
 
     def __init__(self,
                  name='mvtec',
-                 root='/hy-tmp/ldj/dataset/',
+                 root=DATASET_PATH,
                  seed=42,
                  mix=True,
                  num_shots=256):

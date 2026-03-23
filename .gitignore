@@ -7,14 +7,15 @@ __pycache__/
 .idea/
 .vscode/
 
-# Model weights
-*.pth
-*.pth.tar
-*.pt
-*.ckpt
+# Datasets
+/datasets/
 
-# Test visualization images
+# Output - ignore checkpoints and images, keep logs
+output/**/*.pth.tar
+output/**/*.pth
+output/**/*.pt
+output/**/*.ckpt
+output/**/*.JPG
+output/**/*.jpg
+output/**/*.png
 output/**/vis_test_img/
-
-# Datasets (external data, not part of the repo)
-datasets/

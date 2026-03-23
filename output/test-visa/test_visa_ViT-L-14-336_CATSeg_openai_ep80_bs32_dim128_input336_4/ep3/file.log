@@ -1,0 +1,23 @@
+2026-03-22 13:21:00.853 | INFO     | src.datasets.Dataset:read_split:292 - Reading split from /hy-tmp/AnomalyVPT-2025-11-26/datasets/VisA/split.json
+2026-03-22 13:21:00.959 | INFO     | src.datasets.Dataset:__init__:134 - Saving preprocessed few-shot data to /hy-tmp/AnomalyVPT-2025-11-26/datasets/VisA/split_fewshot/shot_256-seed_-1.pkl
+2026-03-22 13:21:00.964 | INFO     | src.helper:build_model:21 - Loading model ViT-L-14-336
+2026-03-22 13:21:00.964 | INFO     | src.helper:build_model:24 - Building CustomCLIP
+2026-03-22 13:21:00.965 | INFO     | src.helper:build_model:30 - Now load openai model
+2026-03-22 13:21:03.804 | INFO     | src.open_clip.model_revise:_build_vision_tower:157 - CLIPPromptCfg(vision_prompt_length=[16], vision_prompt_layer_idx=[20], text_prompt_length=None, text_prompt_layer_idx=None, group_layer_idx=[10, 14, 18, 22], group_length=[16, 8, 4, 2], feature_layer=[7, 11, 15, 23], pseudo_layer=None, mid_loss='True')
+2026-03-22 13:21:15.593 | INFO     | src.helper:load_checkpoint:111 - Encountered exception when loading checkpoint [Errno 2] No such file or directory: './output/train-mvtec/train_vpt_mvtec_ViT-L-14-336_CATSeg_openai_ep80_bs32_dim128_input336_4/model-ep3.pth.tar'
+2026-03-22 13:22:34.682 | INFO     | src.utils.metrics:evaluate:207 - 
+objects       i_auroc    i_aupr    p_auroc
+----------  ---------  --------  ---------
+candle        79.33     80.9498    51.1865
+capsules      72.4167   84.1475    49.3961
+cashew        59.54     79.9697    51.3501
+chewinggum    79.06     90.4832    52.439
+fryum         62        81.0171    50.6979
+macaroni1     58.69     62.61      49.625
+macaroni2     65.12     63.5601    47.7352
+pcb1          35.345    43.8694    52.0219
+pcb2          56.5      61.3573    53.1513
+pcb3          62.1485   60.7083    50.5825
+pcb4          90.2871   90.2122    52.0764
+pipe_fryum    74.8      87.6164    49.4976
+mean          66.2698   73.8751    50.8133

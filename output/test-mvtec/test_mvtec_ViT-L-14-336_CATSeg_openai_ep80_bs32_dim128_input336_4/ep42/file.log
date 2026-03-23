@@ -1,0 +1,29 @@
+2026-03-22 08:12:06.168 | INFO     | src.datasets.Dataset:read_split:292 - Reading split from /hy-tmp/AnomalyVPT-2025-11-26/datasets/mvtec_ad/split.json
+2026-03-22 08:12:06.203 | INFO     | src.datasets.Dataset:__init__:126 - Loading preprocessed few-shot data from /hy-tmp/AnomalyVPT-2025-11-26/datasets/mvtec_ad/split_fewshot/shot_256-seed_-1.pkl
+2026-03-22 08:12:06.206 | INFO     | src.helper:build_model:21 - Loading model ViT-L-14-336
+2026-03-22 08:12:06.206 | INFO     | src.helper:build_model:24 - Building CustomCLIP
+2026-03-22 08:12:06.206 | INFO     | src.helper:build_model:30 - Now load openai model
+2026-03-22 08:12:09.043 | INFO     | src.open_clip.model_revise:_build_vision_tower:157 - CLIPPromptCfg(vision_prompt_length=[16], vision_prompt_layer_idx=[20], text_prompt_length=None, text_prompt_layer_idx=None, group_layer_idx=[10, 14, 18, 22], group_length=[16, 8, 4, 2], feature_layer=[7, 11, 15, 23], pseudo_layer=None, mid_loss='True')
+2026-03-22 08:12:21.759 | SUCCESS  | src.helper:load_checkpoint:94 - loaded checkpoint from ./output/train-visa/train_vpt_visa_ViT-L-14-336_CATSeg_openai_ep80_bs32_dim128_input336_4/model-ep42.pth.tar
+2026-03-22 08:12:21.782 | INFO     | src.helper:load_checkpoint:100 - loaded pretrained encoder from epoch 41 with msg: <All keys matched successfully>
+2026-03-22 08:12:21.782 | INFO     | src.helper:load_checkpoint:106 - loaded optimizers from epoch 41
+2026-03-22 08:12:21.782 | INFO     | src.helper:load_checkpoint:107 - read-path: ./output/train-visa/train_vpt_visa_ViT-L-14-336_CATSeg_openai_ep80_bs32_dim128_input336_4/model-ep42.pth.tar
+2026-03-22 08:13:27.479 | INFO     | src.utils.metrics:evaluate:207 - 
+objects       i_auroc    i_aupr    p_auroc
+----------  ---------  --------  ---------
+bottle        85.0794   95.5397    41.17
+cable         51.9678   66.5543    41.9481
+capsule       17.3115   68.7768    41.5622
+carpet        61.3965   87.6069    42.0556
+grid          89.9749   96.1966    43.8919
+hazelnut      79        86.5408    41.3207
+leather       83.5938   95.4459    42.1579
+metal_nut     76.7351   92.4857    40.7321
+pill          48.9362   86.6216    41.7117
+screw         72.0025   88.3731    41.6685
+tile          78.7518   92.3912    44.4736
+toothbrush    80        92.2617    42.1735
+transistor    79.8333   76.9517    41.4904
+wood          95.0877   98.5068    44.577
+zipper        80.7248   94.9628    42.3462
+mean          72.0263   87.9477    42.2186
